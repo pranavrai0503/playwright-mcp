@@ -27,6 +27,7 @@
     "ftest": "playwright test --project=firefox",
     "wtest": "playwright test --project=webkit",
     "run-server": "node lib/browserServer.js",
+    "run-appium-server": "node lib/appium/main.js",
     "clean": "rm -rf lib",
     "npm-publish": "npm run clean && npm run build && npm run test && npm publish"
   },
@@ -66,7 +67,9 @@
     "eslint-plugin-import": "^2.31.0",
     "eslint-plugin-notice": "^1.0.0",
     "openai": "^5.10.2",
-    "typescript": "^5.8.2"
+    "typescript": "^5.8.2",
+    "webdriverio": "^8.39.0",
+    "ts-node": "^10.9.2"
   },
   "bin": {
     "mcp-server-playwright": "cli.js"
