@@ -1,3 +1,0 @@
-
-> @playwright/mcp@0.0.34 run-appium-server
-> node lib/appium/main.js --port 8080

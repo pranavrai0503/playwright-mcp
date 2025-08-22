@@ -18,7 +18,10 @@ import type { ServerBackend, CallToolResult, ClientVersion, Root } from '../mcp/
 import type { Tool } from '@modelcontextprotocol/sdk/types.js';
 import { remote, type Browser } from 'webdriverio';
 import { toMcpTool } from '../mcp/tool.js';
-import allTools from './tools/element.js';
+import elementTools from './tools/element.js';
+import mouseTools from './tools/mouse.js';
+import keyboardTools from './tools/keyboard.js';
+import screenshotTools from './tools/screenshot.js';
 import { AppiumResponse } from './appiumResponse.js';
 import { AppiumTool } from './appiumTool.js';
 
@@ -27,12 +30,14 @@ class AppiumBackend implements ServerBackend {
   private _tools = new Map<string, AppiumTool<any>>();
 
   constructor() {
-    for (const tool of allTools)
+    for (const tool of [...elementTools, ...mouseTools, ...keyboardTools, ...screenshotTools])
       this._tools.set(tool.schema.name, tool);
   }
 
 
   async initialize(clientVersion: any, roots: any[]): Promise<void> {
+    if (!process.env.MCP_APPIUM_APP_PATH)
+      throw new Error('The MCP_APPIUM_APP_PATH environment variable must be set to the path of your app.');
     try {
       // TODO: Get capabilities from config
       this._driver = await remote({
@@ -44,8 +49,7 @@ class AppiumBackend implements ServerBackend {
           platformName: 'Android',
           'appium:automationName': 'UiAutomator2',
           'appium:deviceName': 'Android Emulator',
-          // This path will need to be configured.
-          'appium:app': '/path/to/your/app.apk'
+          'appium:app': process.env.MCP_APPIUM_APP_PATH
         }
       });
     } catch (e) {

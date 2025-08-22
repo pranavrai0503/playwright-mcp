@@ -37,6 +37,28 @@ const findElement = defineAppiumTool({
   },
 });
 
+const getText = defineAppiumTool({
+  schema: {
+    name: 'appium_getText',
+    title: 'Get Element Text',
+    description: 'Gets the text of an element.',
+    inputSchema: z.object({
+      elementId: z.string().describe('The ID of the element to get the text of.'),
+    }),
+    type: 'readOnly',
+  },
+  run: async (driver, params, response) => {
+    const element = await driver.$(params.elementId);
+    if (!element.elementId) {
+      response.addError(`Could not find element with id "${params.elementId}"`);
+      return;
+    }
+    const text = await element.getText();
+    response.addResult(text);
+  },
+});
+
 export default [
   findElement,
+  getText,
 ];
